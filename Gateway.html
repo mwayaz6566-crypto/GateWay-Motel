@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gateway Motel | Broken Bow, Nebraska — Book Direct</title>
+<meta name="description" content="Gateway Motel in Broken Bow, Nebraska. Comfortable rooms, friendly service, and a great location at 628 E South East St. Call +1 308-872-2478 or book online.">
+<meta name="theme-color" content="#0A1628">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+/* ============================================================
+   GATEWAY MOTEL — Design tokens
+   Palette: deep highway-night navy + warm marquee gold + cream/white
+   Display: Fraunces (roadside-sign warmth) / Body: Plus Jakarta Sans
+   Utility/data: JetBrains Mono (register-ledger, dates, prices)
+   Signature motif: the roadside neon motel sign + die-cut room key tag
+   ============================================================ */
+:root{
+  --navy-950:#050B15;
+  --navy-900:#0A1628;
+  --navy-800:#122036;
+  --navy-700:#1B3050;
+  --navy-600:#274267;
+  --gold-300:#F1D48B;
+  --gold-400:#E8C171;
+  --gold-500:#D4A24C;
+  --gold-600:#B3822E;
+  --cream-50:#FBF8F2;
+  --cream-100:#F3EEE2;
+  --white:#FFFFFF;
+  --ink-900:#1A2130;
+  --ink-700:#333B4C;
+  --ink-500:#5C6579;
+  --line:rgba(255,255,255,.12);
+  --line-dark:rgba(10,22,40,.10);
+  --shadow-lg:0 30px 70px -20px rgba(5,11,21,.45);
+  --shadow-md:0 14px 34px -12px rgba(5,11,21,.28);
+  --radius-lg:22px;
+  --radius-md:14px;
+  --radius-sm:8px;
+  --ff-display:'Fraunces',serif;
+  --ff-body:'Plus Jakarta Sans',sans-serif;
+  --ff-mono:'JetBrains Mono',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}}
+body{
+  font-family:var(--ff-body);
+  background:var(--cream-50);
+  color:var(--ink-900);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+input,select,textarea{font:inherit;color:inherit;}
+ul{list-style:none;}
+.section-inner{max-width:1240px;margin:0 auto;padding:0 28px;}
+:focus-visible{outline:3px solid var(--gold-500);outline-offset:3px;}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--ff-mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gold-600);font-weight:600;margin-bottom:14px;
+}
+.eyebrow::before{content:'';width:22px;height:1px;background:var(--gold-500);}
+.section-head{max-width:640px;margin-bottom:52px;}
+.section-head.center{margin-left:auto;margin-right:auto;text-align:center;}
+.section-title{
+  font-family:var(--ff-display);
+  font-weight:600;
+  font-size:clamp(2rem,4vw,3rem);
+  line-height:1.08;
+  color:var(--navy-900);
+  letter-spacing:-.01em;
+}
+.section-title em{font-style:italic;font-weight:500;color:var(--gold-600);}
+.section-title.on-dark{color:var(--white);}
+.section-title.on-dark em{color:var(--gold-400);}
+.lede{color:var(--ink-500);font-size:1.05rem;margin-top:16px;max-width:52ch;}
+
+/* Buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:15px 30px;border-radius:999px;font-weight:700;font-size:.95rem;
+  transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,background .3s,color .3s,border-color .3s;
+  white-space:nowrap;
+}
+.btn-gold{background:linear-gradient(135deg,var(--gold-400),var(--gold-600));color:var(--navy-950);box-shadow:0 14px 30px -10px rgba(212,162,76,.55);}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 20px 40px -12px rgba(212,162,76,.65);}
+.btn-outline-light{border:1.5px solid rgba(255,255,255,.55);color:var(--white);}
+.btn-outline-light:hover{background:rgba(255,255,255,.1);border-color:var(--white);transform:translateY(-3px);}
+.btn-outline-navy{border:1.5px solid var(--navy-700);color:var(--navy-900);}
+.btn-outline-navy:hover{background:var(--navy-900);color:var(--white);transform:translateY(-3px);}
+.btn-navy{background:var(--navy-900);color:var(--white);}
+.btn-navy:hover{background:var(--navy-800);transform:translateY(-3px);}
+.btn-block{width:100%;}
+.btn-lg{padding:18px 34px;font-size:1rem;}
+.btn-sm{padding:10px 20px;font-size:.85rem;}
+
+/* ============ NAVBAR ============ */
+.navbar{
+  position:fixed;top:0;left:0;right:0;z-index:900;
+  background:transparent;
+  transition:background .4s ease,box-shadow .4s ease,padding .4s ease;
+  padding:22px 0;
+}
+.navbar.scrolled{background:rgba(10,22,40,.92);backdrop-filter:blur(14px);box-shadow:0 8px 30px -14px rgba(0,0,0,.5);padding:12px 0;}
+.nav-inner{max-width:1300px;margin:0 auto;padding:0 28px;display:flex;align-items:center;justify-content:space-between;gap:24px;}
+.nav-logo{display:flex;align-items:center;gap:12px;}
+.nav-logo-mark{
+  width:44px;height:44px;border-radius:10px;
+  background:linear-gradient(135deg,var(--gold-400),var(--gold-600));
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--ff-display);font-weight:700;color:var(--navy-950);font-size:1.15rem;
+  box-shadow:0 8px 18px -8px rgba(212,162,76,.6);
+}
+.nav-logo-text{display:flex;flex-direction:column;line-height:1.1;}
+.nav-logo-text strong{font-family:var(--ff-display);font-size:1.15rem;font-weight:700;color:var(--white);letter-spacing:.01em;}
+.nav-logo-text span{font-family:var(--ff-mono);font-size:.62rem;letter-spacing:.14em;color:var(--gold-400);text-transform:uppercase;}
+.nav-links{display:flex;align-items:center;gap:30px;}
+.nav-link{font-size:.9rem;font-weight:600;color:rgba(255,255,255,.82);position:relative;padding:6px 0;transition:color .3s;}
+.nav-link::after{content:'';position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--gold-500);transition:width .3s;}
+.nav-link:hover,.nav-link.active{color:var(--white);}
+.nav-link:hover::after,.nav-link.active::after{width:100%;}
+.nav-actions{display:flex;align-items:center;gap:16px;}
+.nav-cta{display:inline-flex;}
+.hamburger{display:none;flex-direction:column;gap:5px;width:30px;}
+.hamburger span{height:2px;background:var(--white);border-radius:2px;transition:transform .3s,opacity .3s;}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+.mobile-menu{
+  position:fixed;inset:0 0 0 auto;width:min(340px,86vw);height:100vh;background:var(--navy-950);
+  z-index:950;transform:translateX(100%);transition:transform .45s cubic-bezier(.2,.8,.2,1);
+  padding:100px 32px 32px;display:flex;flex-direction:column;justify-content:space-between;
+  box-shadow:-20px 0 60px rgba(0,0,0,.4);
+}
+.mobile-menu.open{transform:translateX(0);}
+.mobile-menu nav{display:flex;flex-direction:column;gap:6px;}
+.mobile-menu a{padding:14px 4px;font-family:var(--ff-display);font-size:1.4rem;color:var(--white);border-bottom:1px solid rgba(255,255,255,.08);}
+.mobile-menu-foot{display:flex;flex-direction:column;gap:12px;}
+.menu-backdrop{position:fixed;inset:0;background:rgba(5,11,21,.6);backdrop-filter:blur(3px);z-index:940;opacity:0;pointer-events:none;transition:opacity .4s;}
+.menu-backdrop.open{opacity:1;pointer-events:auto;}
+
+/* ============ HERO ============ */
+.hero{
+  position:relative;min-height:100vh;display:flex;align-items:center;
+  background:
+    radial-gradient(ellipse 90% 60% at 50% -10%, rgba(212,162,76,.16), transparent 60%),
+    linear-gradient(180deg,#050B15 0%,#0A1628 55%,#0E1D33 100%);
+  overflow:hidden;padding:150px 0 90px;
+}
+.hero-hwy{position:absolute;inset:auto 0 0 0;height:38%;opacity:.5;pointer-events:none;
+  background:
+   repeating-linear-gradient(90deg, transparent 0 60px, rgba(232,193,113,.25) 60px 100px, transparent 100px 160px);
+  -webkit-mask-image:linear-gradient(to top,black,transparent);
+  mask-image:linear-gradient(to top,black,transparent);
+}
+.hero-stars{position:absolute;inset:0;pointer-events:none;}
+.hero-stars span{position:absolute;width:2px;height:2px;background:rgba(255,255,255,.6);border-radius:50%;animation:twinkle 3.4s ease-in-out infinite;}
+@keyframes twinkle{0%,100%{opacity:.15;}50%{opacity:.9;}}
+.hero-grid{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:0 28px;
+  display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;}
+.hero-eyebrow{
+  font-family:var(--ff-mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gold-300);display:flex;align-items:center;gap:10px;margin-bottom:22px;
+}
+.hero-eyebrow .dot{width:8px;height:8px;border-radius:50%;background:#5FE38C;box-shadow:0 0 0 4px rgba(95,227,140,.18);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.25);}}
+
+.sign{font-family:var(--ff-display);font-weight:700;color:var(--white);
+  font-size:clamp(2.6rem,5.4vw,4.3rem);line-height:1.04;letter-spacing:-.01em;}
+.sign .flick{color:var(--gold-400);font-style:italic;font-weight:600;display:inline-block;
+  text-shadow:0 0 14px rgba(232,193,113,.55),0 0 40px rgba(232,193,113,.25);
+  animation:flicker 5.2s infinite;}
+@keyframes flicker{
+  0%,19%,21%,23%,54%,56%,100%{opacity:1;}
+  20%,22%,55%{opacity:.35;}
+}
+.hero-sub{color:rgba(255,255,255,.78);font-size:1.12rem;margin-top:22px;max-width:46ch;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px;}
+.hero-meta{display:flex;flex-wrap:wrap;gap:26px;margin-top:40px;padding-top:28px;border-top:1px solid rgba(255,255,255,.14);}
+.hero-meta-item{display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.85);font-size:.9rem;}
+.hero-meta-item i{color:var(--gold-400);font-size:1rem;width:18px;}
+.hero-meta-item strong{color:var(--white);font-family:var(--ff-mono);font-weight:600;}
+
+.hero-card{
+  position:relative;border-radius:var(--radius-lg);overflow:hidden;
+  box-shadow:var(--shadow-lg);border:1px solid rgba(255,255,255,.1);
+  transform:rotate(1.2deg);
+}
+.hero-card img{width:100%;height:520px;object-fit:cover;}
+.hero-card::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,11,21,.7),transparent 45%);}
+.hero-tag{
+  position:absolute;left:22px;bottom:22px;z-index:2;
+  background:rgba(10,22,40,.72);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.18);border-radius:var(--radius-md);
+  padding:14px 18px;display:flex;align-items:center;gap:12px;
+}
+.hero-tag i{color:var(--gold-400);font-size:1.2rem;}
+.hero-tag strong{display:block;color:var(--white);font-family:var(--ff-mono);font-size:.95rem;}
+.hero-tag span{color:rgba(255,255,255,.65);font-size:.75rem;}
+.hero-badge{
+  position:absolute;top:-18px;right:-18px;z-index:3;
+  width:110px;height:110px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold-400),var(--gold-600));
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  box-shadow:0 16px 30px -10px rgba(212,162,76,.6);
+  animation:spin-slow 18s linear infinite;
+}
+.hero-badge span{font-family:var(--ff-mono);font-size:.62rem;font-weight:700;color:var(--navy-950);line-height:1.3;letter-spacing:.04em;}
+@keyframes spin-slow{from{transform:rotate(0);}to{transform:rotate(360deg);}}
+
+@media(max-width:980px){.hero-grid{grid-template-columns:1fr;}.hero-card{order:-1;transform:none;}.hero-card img{height:340px;}}
+
+/* ============ MARQUEE ============ */
+.marquee{background:var(--navy-900);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;overflow:hidden;}
+.marquee-track{display:flex;gap:44px;width:max-content;animation:scroll-left 32s linear infinite;}
+@keyframes scroll-left{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.marquee-track span{font-family:var(--ff-mono);font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-300);white-space:nowrap;font-weight:600;}
+.marquee-track i{color:var(--gold-600);font-size:.7rem;}
+
+/* ============ REVEAL ============ */
+.reveal-up{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);}
+.reveal-up.in{opacity:1;transform:none;}
+
+/* ============ AT-A-GLANCE / ABOUT ============ */
+.about{padding:110px 0 70px;background:var(--cream-50);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;}
+.about-copy p.lede{margin-top:18px;}
+.glance-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px;}
+.glance-card{
+  background:var(--white);border:1px solid var(--line-dark);border-radius:var(--radius-md);
+  padding:20px;transition:transform .3s,box-shadow .3s,border-color .3s;
+}
+.glance-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--gold-500);}
+.glance-card i{color:var(--gold-600);font-size:1.3rem;margin-bottom:10px;display:block;}
+.glance-card strong{display:block;font-family:var(--ff-mono);font-size:1rem;color:var(--navy-900);margin-bottom:4px;}
+.glance-card span{color:var(--ink-500);font-size:.85rem;}
+.about-media{position:relative;}
+.about-media-frame{border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-md);}
+.about-media-frame img{width:100%;height:480px;object-fit:cover;}
+.keytag{
+  position:absolute;right:-18px;top:36px;background:var(--navy-900);color:var(--white);
+  border-radius:14px;padding:16px 18px;box-shadow:var(--shadow-lg);text-align:center;
+  border:1px solid rgba(255,255,255,.12);
+}
+.keytag::before{content:'';position:absolute;left:-7px;top:50%;width:14px;height:14px;background:var(--navy-900);
+  border:1px solid rgba(255,255,255,.12);border-right:none;border-top:none;transform:translateY(-50%) rotate(45deg);}
+.keytag strong{display:block;font-family:var(--ff-mono);color:var(--gold-400);font-size:1.4rem;}
+.keytag span{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.7);}
+@media(max-width:900px){.about-grid{grid-template-columns:1fr;}.glance-grid{grid-template-columns:1fr 1fr;}}
+
+/* ============ ROOMS ============ */
+.rooms{padding:90px 0 110px;background:var(--cream-50);}
+.rooms-note{
+  display:flex;align-items:center;gap:10px;margin:-30px 0 40px;color:var(--ink-500);font-size:.85rem;
+  font-family:var(--ff-mono);
+}
+.rooms-note i{color:var(--gold-600);}
+.room-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;}
+.room-card{
+  background:var(--white);border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--line-dark);
+  box-shadow:var(--shadow-md);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;position:relative;
+}
+.room-card:hover{transform:translateY(-6px);box-shadow:0 34px 60px -18px rgba(5,11,21,.28);}
+.room-media{position:relative;height:230px;overflow:hidden;}
+.room-media img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+.room-card:hover .room-media img{transform:scale(1.07);}
+.room-key{
+  position:absolute;top:16px;left:16px;width:52px;height:52px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold-400),var(--gold-600));color:var(--navy-950);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-family:var(--ff-mono);box-shadow:0 10px 20px -8px rgba(0,0,0,.4);border:2px solid rgba(255,255,255,.5);
+}
+.room-key strong{font-size:1rem;line-height:1;font-weight:700;}
+.room-key span{font-size:.5rem;letter-spacing:.06em;}
+.room-price-tag{
+  position:absolute;bottom:16px;right:16px;background:rgba(10,22,40,.82);backdrop-filter:blur(8px);
+  color:var(--white);padding:9px 14px;border-radius:10px;font-family:var(--ff-mono);
+}
+.room-price-tag strong{color:var(--gold-400);font-size:1.05rem;}
+.room-price-tag small{display:block;font-size:.6rem;color:rgba(255,255,255,.6);letter-spacing:.06em;}
+.room-body{padding:24px;}
+.room-body h3{font-family:var(--ff-display);font-size:1.4rem;color:var(--navy-900);margin-bottom:6px;}
+.room-specs{display:flex;gap:16px;margin:12px 0 16px;flex-wrap:wrap;}
+.room-specs span{display:flex;align-items:center;gap:6px;font-size:.82rem;color:var(--ink-500);}
+.room-specs i{color:var(--gold-600);}
+.room-amenities{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;}
+.room-amenities span{
+  font-size:.72rem;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--cream-100);
+  color:var(--ink-700);border:1px solid var(--line-dark);
+}
+.room-actions{display:flex;gap:10px;}
+.room-actions .btn{flex:1;}
+@media(max-width:860px){.room-grid{grid-template-columns:1fr;}}
+
+/* ============ BOOKING (register) ============ */
+.book{
+  padding:110px 0;position:relative;
+  background:linear-gradient(180deg,#0A1628,#0E1D33);
+  overflow:hidden;
+}
+.book::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 50% at 85% 10%,rgba(212,162,76,.14),transparent 60%);pointer-events:none;}
+.book-grid{position:relative;z-index:1;display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start;}
+.book-copy .lede{color:rgba(255,255,255,.72);}
+.book-info{display:flex;flex-direction:column;gap:18px;margin-top:32px;}
+.book-info-item{display:flex;gap:14px;align-items:flex-start;}
+.book-info-item i{color:var(--gold-400);font-size:1.1rem;margin-top:3px;width:20px;}
+.book-info-item strong{display:block;color:var(--white);font-size:.95rem;margin-bottom:2px;}
+.book-info-item span, .book-info-item a{color:rgba(255,255,255,.65);font-size:.88rem;}
+.book-info-item a:hover{color:var(--gold-400);}
+
+.ledger{
+  background:var(--cream-50);border-radius:var(--radius-lg);padding:34px;box-shadow:var(--shadow-lg);
+  position:relative;
+}
+.ledger::before{content:'GUEST REGISTER';position:absolute;top:-13px;left:34px;background:var(--gold-500);
+  color:var(--navy-950);font-family:var(--ff-mono);font-size:.68rem;letter-spacing:.14em;font-weight:700;
+  padding:6px 14px;border-radius:999px;box-shadow:0 8px 16px -6px rgba(212,162,76,.5);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.field{position:relative;margin-bottom:18px;}
+.field label{display:block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink-500);margin-bottom:7px;font-family:var(--ff-mono);}
+.field input,.field select,.field textarea{
+  width:100%;padding:13px 15px;border-radius:var(--radius-sm);border:1.5px solid var(--line-dark);
+  background:var(--white);font-size:.95rem;color:var(--ink-900);transition:border-color .25s,box-shadow .25s;
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold-500);box-shadow:0 0 0 4px rgba(212,162,76,.14);outline:none;}
+.field textarea{resize:vertical;min-height:90px;}
+.field .err{color:#C0392B;font-size:.75rem;margin-top:5px;display:none;font-weight:600;}
+.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:#C0392B;}
+.field.invalid .err{display:block;}
+.field-note{font-size:.76rem;color:var(--ink-500);margin-top:-8px;margin-bottom:18px;}
+.total-line{
+  display:flex;justify-content:space-between;align-items:center;padding:16px 0;
+  border-top:1px dashed var(--line-dark);margin:6px 0 20px;font-family:var(--ff-mono);
+}
+.total-line strong{font-size:1.3rem;color:var(--navy-900);}
+.total-line span{color:var(--ink-500);font-size:.82rem;}
+#bookingSuccess{display:none;text-align:center;padding:20px 6px;}
+#bookingSuccess.show{display:block;}
+.success-icon{
+  width:70px;height:70px;border-radius:50%;margin:0 auto 18px;
+  background:linear-gradient(135deg,var(--gold-400),var(--gold-600));
+  display:flex;align-items:center;justify-content:center;font-size:1.7rem;color:var(--navy-950);
+  animation:pop .5s cubic-bezier(.2,.9,.3,1.3);
+}
+@keyframes pop{from{transform:scale(0);}to{transform:scale(1);}}
+.confirm-code{
+  display:inline-block;margin-top:14px;padding:10px 18px;border-radius:10px;background:var(--navy-900);
+  color:var(--gold-400);font-family:var(--ff-mono);font-weight:700;letter-spacing:.08em;
+}
+@media(max-width:960px){.book-grid{grid-template-columns:1fr;}}
+@media(max-width:560px){.form-row{grid-template-columns:1fr;}}
+
+/* ============ AMENITIES ============ */
+.amenities{padding:110px 0;background:var(--cream-50);}
+.amen-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+.amen-card{
+  background:var(--white);border:1px solid var(--line-dark);border-radius:var(--radius-md);
+  padding:26px 20px;text-align:center;transition:transform .3s,box-shadow .3s,background .3s;
+}
+.amen-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-md);background:var(--navy-900);}
+.amen-card:hover i,.amen-card:hover strong{color:var(--white);}
+.amen-card:hover strong{color:var(--gold-400);}
+.amen-card i{font-size:1.5rem;color:var(--gold-600);margin-bottom:14px;display:block;transition:color .3s;}
+.amen-card strong{display:block;font-size:.88rem;font-weight:700;color:var(--navy-900);transition:color .3s;}
+.amen-foot{margin-top:30px;color:var(--ink-500);font-size:.82rem;font-family:var(--ff-mono);text-align:center;}
+@media(max-width:900px){.amen-grid{grid-template-columns:repeat(2,1fr);}}
+
+/* ============ LOCATION ============ */
+.location{padding:110px 0;background:var(--navy-900);}
+.loc-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:0;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-lg);}
+.loc-copy{background:var(--navy-800);padding:48px 40px;color:var(--white);display:flex;flex-direction:column;justify-content:center;}
+.loc-copy .eyebrow{color:var(--gold-400);}
+.loc-copy .section-title{margin-bottom:16px;}
+.loc-list{display:flex;flex-direction:column;gap:16px;margin:26px 0 30px;}
+.loc-list-item{display:flex;gap:14px;align-items:flex-start;}
+.loc-list-item i{color:var(--gold-400);width:20px;margin-top:3px;}
+.loc-list-item strong{display:block;font-size:.92rem;margin-bottom:2px;}
+.loc-list-item span{color:rgba(255,255,255,.65);font-size:.86rem;}
+.loc-actions{display:flex;gap:12px;flex-wrap:wrap;}
+.loc-map iframe{width:100%;height:100%;min-height:420px;border:0;filter:grayscale(.15) contrast(1.05);}
+@media(max-width:900px){.loc-grid{grid-template-columns:1fr;}.loc-map iframe{min-height:320px;}}
+
+/* ============ GALLERY ============ */
+.gallery{padding:110px 0;background:var(--cream-50);}
+.gal-tabs{display:flex;flex-wrap:wrap;gap:10px;margin:-24px 0 40px;}
+.gal-tab{padding:9px 18px;border-radius:999px;border:1.5px solid var(--line-dark);font-size:.82rem;font-weight:700;color:var(--ink-700);transition:all .25s;}
+.gal-tab.active,.gal-tab:hover{background:var(--navy-900);color:var(--white);border-color:var(--navy-900);}
+.masonry{columns:4 240px;column-gap:16px;}
+.masonry-item{break-inside:avoid;margin-bottom:16px;border-radius:var(--radius-md);overflow:hidden;position:relative;cursor:zoom-in;box-shadow:var(--shadow-md);}
+.masonry-item img{width:100%;display:block;transition:transform .5s ease;}
+.masonry-item:hover img{transform:scale(1.06);}
+.masonry-item .cap{
+  position:absolute;left:0;right:0;bottom:0;padding:12px 14px;
+  background:linear-gradient(0deg,rgba(5,11,21,.85),transparent);color:var(--white);
+  font-size:.74rem;font-family:var(--ff-mono);letter-spacing:.05em;text-transform:uppercase;
+  opacity:0;transition:opacity .3s;
+}
+.masonry-item:hover .cap{opacity:1;}
+.lightbox{position:fixed;inset:0;background:rgba(5,11,21,.94);z-index:1000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .35s;padding:30px;}
+.lightbox.open{opacity:1;pointer-events:auto;}
+.lightbox img{max-width:90vw;max-height:85vh;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.6);}
+.lightbox-close{position:absolute;top:26px;right:32px;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.08);color:var(--white);font-size:1.2rem;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.2);}
+.lightbox-close:hover{background:var(--gold-500);color:var(--navy-950);}
+
+/* ============ REVIEWS ============ */
+.reviews{padding:110px 0;background:var(--navy-900);position:relative;overflow:hidden;}
+.reviews::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 15% 90%,rgba(212,162,76,.12),transparent 60%);}
+.sample-flag{
+  display:inline-flex;align-items:center;gap:8px;background:rgba(212,162,76,.14);border:1px solid rgba(212,162,76,.35);
+  color:var(--gold-300);font-family:var(--ff-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;
+  padding:8px 16px;border-radius:999px;margin-bottom:26px;
+}
+.review-track-wrap{position:relative;z-index:1;overflow:hidden;}
+.review-track{display:flex;transition:transform .5s cubic-bezier(.2,.8,.2,1);}
+.review-slide{min-width:100%;padding:4px;}
+.review-card{
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius-lg);
+  padding:38px;backdrop-filter:blur(10px);max-width:680px;margin:0 auto;text-align:center;
+}
+.review-stars{color:var(--gold-400);font-size:1rem;margin-bottom:18px;letter-spacing:3px;}
+.review-card p{color:rgba(255,255,255,.88);font-size:1.12rem;font-family:var(--ff-display);font-style:italic;line-height:1.55;}
+.review-user{margin-top:22px;display:flex;flex-direction:column;gap:2px;}
+.review-user strong{color:var(--white);font-size:.9rem;}
+.review-user span{color:var(--gold-400);font-size:.74rem;font-family:var(--ff-mono);letter-spacing:.05em;text-transform:uppercase;}
+.review-dots{display:flex;justify-content:center;gap:9px;margin-top:30px;}
+.review-dots button{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.25);transition:all .3s;}
+.review-dots button.active{background:var(--gold-500);width:24px;border-radius:5px;}
+
+/* ============ CONTACT ============ */
+.contact{padding:110px 0;background:var(--cream-50);}
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;}
+.contact-cards{display:flex;flex-direction:column;gap:14px;}
+.contact-card{
+  background:var(--white);border:1px solid var(--line-dark);border-radius:var(--radius-md);
+  padding:20px 22px;display:flex;gap:16px;align-items:flex-start;transition:transform .3s,box-shadow .3s;
+}
+.contact-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);}
+.contact-card i{width:42px;height:42px;border-radius:10px;background:var(--cream-100);color:var(--gold-600);
+  display:flex;align-items:center;justify-content:center;font-size:1.05rem;flex-shrink:0;}
+.contact-card h4{font-size:.95rem;color:var(--navy-900);margin-bottom:3px;}
+.contact-card a,.contact-card span{color:var(--ink-500);font-size:.88rem;}
+.contact-card a:hover{color:var(--gold-600);}
+.contact-form{background:var(--white);border:1px solid var(--line-dark);border-radius:var(--radius-lg);padding:32px;box-shadow:var(--shadow-md);}
+#contactSuccess{display:none;text-align:center;padding:30px 10px;}
+#contactSuccess.show{display:block;}
+@media(max-width:900px){.contact-grid{grid-template-columns:1fr;}}
+
+/* ============ FOOTER ============ */
+.footer{background:var(--navy-950);color:rgba(255,255,255,.7);padding:70px 0 0;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:50px;padding-bottom:50px;border-bottom:1px solid rgba(255,255,255,.08);}
+.footer-brand p{margin:18px 0 22px;font-size:.88rem;line-height:1.7;max-width:34ch;}
+.foot-social{display:flex;gap:10px;}
+.foot-social a{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;transition:all .3s;}
+.foot-social a:hover{background:var(--gold-500);color:var(--navy-950);border-color:var(--gold-500);transform:translateY(-3px);}
+.footer-col h5{color:var(--white);font-family:var(--ff-display);font-size:1.05rem;margin-bottom:18px;}
+.footer-col a,.footer-col p{display:block;font-size:.88rem;margin-bottom:11px;color:rgba(255,255,255,.65);transition:color .25s;}
+.footer-col a:hover{color:var(--gold-400);}
+.footer-bottom{max-width:1240px;margin:0 auto;padding:24px 28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:.78rem;color:rgba(255,255,255,.45);}
+@media(max-width:800px){.footer-grid{grid-template-columns:1fr;}}
+
+/* ============ FLOATING ============ */
+.float-btn{
+  position:fixed;bottom:26px;z-index:500;width:56px;height:56px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:1.25rem;box-shadow:var(--shadow-md);
+  transition:transform .3s;
+}
+.float-btn:hover{transform:translateY(-4px) scale(1.05);}
+.call-btn{right:26px;background:linear-gradient(135deg,var(--gold-400),var(--gold-600));color:var(--navy-950);}
+.back-top{left:26px;background:var(--navy-900);color:var(--white);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;}
+.back-top.show{opacity:1;pointer-events:auto;}
+
+/* Responsive nav collapse */
+@media(max-width:960px){
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .nav-cta{display:none;}
+}
+@media(max-width:640px){
+  .room-actions{flex-direction:column;}
+  .amen-grid{grid-template-columns:1fr 1fr;}
+  .masonry{columns:2 150px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<header class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo">
+      <span class="nav-logo-mark">GM</span>
+      <span class="nav-logo-text"><strong>GATEWAY MOTEL</strong><span>Broken Bow, Nebraska</span></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home" class="nav-link active" data-nav>Home</a>
+      <a href="#rooms" class="nav-link" data-nav>Rooms</a>
+      <a href="#amenities" class="nav-link" data-nav>Amenities</a>
+      <a href="#gallery" class="nav-link" data-nav>Gallery</a>
+      <a href="#location" class="nav-link" data-nav>Location</a>
+      <a href="#reviews" class="nav-link" data-nav>Reviews</a>
+      <a href="#contact" class="nav-link" data-nav>Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="#book" class="btn btn-gold btn-sm nav-cta">Book Now</a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="menu-backdrop" id="menuBackdrop"></div>
+<div class="mobile-menu" id="mobileMenu">
+  <nav>
+    <a href="#home" data-nav-mobile>Home</a>
+    <a href="#rooms" data-nav-mobile>Rooms</a>
+    <a href="#amenities" data-nav-mobile>Amenities</a>
+    <a href="#gallery" data-nav-mobile>Gallery</a>
+    <a href="#location" data-nav-mobile>Location</a>
+    <a href="#reviews" data-nav-mobile>Reviews</a>
+    <a href="#contact" data-nav-mobile>Contact</a>
+  </nav>
+  <div class="mobile-menu-foot">
+    <a href="#book" class="btn btn-gold btn-block">Book Now</a>
+    <a href="tel:+13088722478" class="btn btn-outline-light btn-block">Call +1 308-872-2478</a>
+  </div>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="hero-hwy"></div>
+  <div class="hero-stars" id="heroStars"></div>
+  <div class="hero-grid">
+    <div>
+      <div class="hero-eyebrow reveal-up"><span class="dot"></span> 628 E South East St · Broken Bow, NE 68822</div>
+      <h1 class="sign reveal-up">Comfortable Stay.<br>Friendly Service.<br><span class="flick">Great Location.</span></h1>
+      <p class="hero-sub reveal-up">Gateway Motel is a locally run stop along the highway into Broken Bow — clean, well-kept rooms and a team that treats every guest like they're expected.</p>
+      <div class="hero-actions reveal-up">
+        <a href="#book" class="btn btn-gold btn-lg"><span>Book Your Stay</span><i class="fa-solid fa-arrow-right"></i></a>
+        <a href="#rooms" class="btn btn-outline-light btn-lg"><span>View Rooms</span></a>
+        <a href="tel:+13088722478" class="btn btn-outline-light btn-lg"><i class="fa-solid fa-phone"></i><span>Call Now</span></a>
+      </div>
+      <div class="hero-meta reveal-up">
+        <div class="hero-meta-item"><i class="fa-solid fa-location-dot"></i><strong>628 E South East St, Broken Bow, NE</strong></div>
+        <div class="hero-meta-item"><i class="fa-solid fa-phone"></i><strong>+1 308-872-2478</strong></div>
+        <div class="hero-meta-item"><i class="fa-solid fa-door-open"></i><strong>Check-out 11:00 AM</strong></div>
+      </div>
+    </div>
+    <div class="hero-card reveal-up">
+      <img src="Gateway.jpg" alt="Comfortable guest room at Gateway Motel">
+      <div class="hero-tag"><i class="fa-solid fa-star"></i><div><strong>Book Direct</strong><span>Best available rate, no fees</span></div></div>
+      <div class="hero-badge"><span>GATEWAY<br>MOTEL<br>· NE ·</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>BROKEN BOW · NEBRASKA</span><i class="fa-solid fa-star"></i>
+    <span>FREE WI-FI</span><i class="fa-solid fa-star"></i>
+    <span>FREE PARKING</span><i class="fa-solid fa-star"></i>
+    <span>FRIENDLY SERVICE</span><i class="fa-solid fa-star"></i>
+    <span>EASY HIGHWAY ACCESS</span><i class="fa-solid fa-star"></i>
+    <span>BROKEN BOW · NEBRASKA</span><i class="fa-solid fa-star"></i>
+    <span>FREE WI-FI</span><i class="fa-solid fa-star"></i>
+    <span>FREE PARKING</span><i class="fa-solid fa-star"></i>
+    <span>FRIENDLY SERVICE</span><i class="fa-solid fa-star"></i>
+    <span>EASY HIGHWAY ACCESS</span><i class="fa-solid fa-star"></i>
+  </div>
+</div>
+
+<!-- ============ ABOUT / AT A GLANCE ============ -->
+<section class="about" id="about">
+  <div class="section-inner about-grid">
+    <div class="about-copy">
+      <span class="eyebrow reveal-up">Welcome</span>
+      <h2 class="section-title reveal-up">A dependable stop<br>in the heart of <em>Custer County.</em></h2>
+      <p class="lede reveal-up">Whether you're passing through on Highway 2 or in town for a while, Gateway Motel offers straightforward comfort: clean rooms, a quiet night's sleep, and a team that's easy to reach. No surprises — just a good place to rest.</p>
+      <div class="glance-grid">
+        <div class="glance-card reveal-up"><i class="fa-solid fa-location-dot"></i><strong>628 E South East St</strong><span>Broken Bow, NE 68822</span></div>
+        <div class="glance-card reveal-up"><i class="fa-solid fa-phone"></i><strong>+1 308-872-2478</strong><span>Call for rates &amp; availability</span></div>
+        <div class="glance-card reveal-up"><i class="fa-solid fa-door-closed"></i><strong>11:00 AM</strong><span>Check-out time</span></div>
+        <div class="glance-card reveal-up"><i class="fa-solid fa-map"></i><strong>C92G+F9</strong><span>Plus Code, Broken Bow NE</span></div>
+      </div>
+    </div>
+    <div class="about-media reveal-up">
+      <div class="about-media-frame">
+        <img src="wellcom.jpg" alt="Gateway Motel exterior in Broken Bow, Nebraska">
+      </div>
+      <div class="keytag"><strong>NE</strong><span>68822</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROOMS ============ -->
+<section class="rooms" id="rooms">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="eyebrow reveal-up">Our Rooms</span>
+      <h2 class="section-title reveal-up">Pick the room<br>that <em>fits your trip.</em></h2>
+    </div>
+    <p class="rooms-note reveal-up"><i class="fa-solid fa-circle-info"></i> Sample layout &amp; rates shown below — call +1 308-872-2478 to confirm current pricing and availability.</p>
+
+    <div class="room-grid" id="roomGrid">
+      <!-- Room 1 -->
+      <div class="room-card reveal-up" data-room="Standard Room" data-price="79">
+        <div class="room-media">
+          <img src="stan.jfif" alt="Standard Room at Gateway Motel">
+          <div class="room-key"><strong>01</strong><span>ROOM</span></div>
+          <div class="room-price-tag"><strong>$79</strong><small>per night (sample)</small></div>
+        </div>
+        <div class="room-body">
+          <h3>Standard Room</h3>
+          <div class="room-specs">
+            <span><i class="fa-solid fa-bed"></i> 1 Queen Bed</span>
+            <span><i class="fa-solid fa-user-group"></i> Up to 2 Guests</span>
+          </div>
+          <div class="room-amenities">
+            <span>Free Wi-Fi</span><span>A/C</span><span>Private Bath</span><span>TV</span>
+          </div>
+          <div class="room-actions">
+            <button class="btn btn-outline-navy btn-sm" data-view-room>View Details</button>
+            <button class="btn btn-navy btn-sm" data-book-room>Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 2 -->
+      <div class="room-card reveal-up" data-room="King Room" data-price="95">
+        <div class="room-media">
+          <img src="king.jfif" alt="King Room at Gateway Motel">
+          <div class="room-key"><strong>02</strong><span>ROOM</span></div>
+          <div class="room-price-tag"><strong>$95</strong><small>per night (sample)</small></div>
+        </div>
+        <div class="room-body">
+          <h3>King Room</h3>
+          <div class="room-specs">
+            <span><i class="fa-solid fa-bed"></i> 1 King Bed</span>
+            <span><i class="fa-solid fa-user-group"></i> Up to 2 Guests</span>
+          </div>
+          <div class="room-amenities">
+            <span>Free Wi-Fi</span><span>A/C</span><span>Private Bath</span><span>TV</span><span>Extra Space</span>
+          </div>
+          <div class="room-actions">
+            <button class="btn btn-outline-navy btn-sm" data-view-room>View Details</button>
+            <button class="btn btn-navy btn-sm" data-book-room>Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 3 -->
+      <div class="room-card reveal-up" data-room="Double Queen Room" data-price="109">
+        <div class="room-media">
+          <img src="queen.jfif" alt="Double Queen Room at Gateway Motel">
+          <div class="room-key"><strong>03</strong><span>ROOM</span></div>
+          <div class="room-price-tag"><strong>$109</strong><small>per night (sample)</small></div>
+        </div>
+        <div class="room-body">
+          <h3>Double Queen Room</h3>
+          <div class="room-specs">
+            <span><i class="fa-solid fa-bed"></i> 2 Queen Beds</span>
+            <span><i class="fa-solid fa-user-group"></i> Up to 4 Guests</span>
+          </div>
+          <div class="room-amenities">
+            <span>Free Wi-Fi</span><span>A/C</span><span>Private Bath</span><span>TV</span><span>Great for Groups</span>
+          </div>
+          <div class="room-actions">
+            <button class="btn btn-outline-navy btn-sm" data-view-room>View Details</button>
+            <button class="btn btn-navy btn-sm" data-book-room>Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 4 -->
+      <div class="room-card reveal-up" data-room="Family Room" data-price="129">
+        <div class="room-media">
+          <img src="family.jfif" alt="Family Room at Gateway Motel">
+          <div class="room-key"><strong>04</strong><span>ROOM</span></div>
+          <div class="room-price-tag"><strong>$129</strong><small>per night (sample)</small></div>
+        </div>
+        <div class="room-body">
+          <h3>Family Room</h3>
+          <div class="room-specs">
+            <span><i class="fa-solid fa-bed"></i> 2 Queen + Sofa</span>
+            <span><i class="fa-solid fa-user-group"></i> Up to 6 Guests</span>
+          </div>
+          <div class="room-amenities">
+            <span>Free Wi-Fi</span><span>A/C</span><span>Private Bath</span><span>TV</span><span>Extra Space</span>
+          </div>
+          <div class="room-actions">
+            <button class="btn btn-outline-navy btn-sm" data-view-room>View Details</button>
+            <button class="btn btn-navy btn-sm" data-book-room>Book Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BOOKING ============ -->
+<section class="book" id="book">
+  <div class="section-inner book-grid">
+    <div class="book-copy">
+      <span class="eyebrow reveal-up">Book Your Stay</span>
+      <h2 class="section-title on-dark reveal-up">Ready when<br><em>you are.</em></h2>
+      <p class="lede reveal-up">Fill in your dates below and we'll confirm your room by phone. Prefer to talk it through first? Call the front desk directly.</p>
+      <div class="book-info">
+        <div class="book-info-item reveal-up"><i class="fa-solid fa-phone"></i><div><strong>+1 308-872-2478</strong><span>Call to confirm same-day availability</span></div></div>
+        <div class="book-info-item reveal-up"><i class="fa-solid fa-location-dot"></i><div><strong>628 E South East St</strong><span>Broken Bow, NE 68822, United States</span></div></div>
+        <div class="book-info-item reveal-up"><i class="fa-solid fa-door-closed"></i><div><strong>Check-out: 11:00 AM</strong><span>Check-in time available at the front desk</span></div></div>
+      </div>
+    </div>
+
+    <form class="ledger reveal-up" id="bookingForm" novalidate>
+      <div class="form-row">
+        <div class="field" id="f-checkin">
+          <label for="checkin">Check-in Date</label>
+          <input type="date" id="checkin" required>
+          <div class="err">Please choose a check-in date.</div>
+        </div>
+        <div class="field" id="f-checkout">
+          <label for="checkout">Check-out Date</label>
+          <input type="date" id="checkout" required>
+          <div class="err">Check-out must be after check-in.</div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field" id="f-guests">
+          <label for="guests">Number of Guests</label>
+          <select id="guests" required>
+            <option value="">Select guests</option>
+            <option>1 Guest</option><option>2 Guests</option><option>3 Guests</option>
+            <option>4 Guests</option><option>5+ Guests</option>
+          </select>
+          <div class="err">Please select the number of guests.</div>
+        </div>
+        <div class="field" id="f-room">
+          <label for="roomSelect">Room Type</label>
+          <select id="roomSelect" required>
+            <option value="">Select a room</option>
+            <option data-price="79">Standard Room — $79/night</option>
+            <option data-price="95">King Room — $95/night</option>
+            <option data-price="109">Double Queen Room — $109/night</option>
+            <option data-price="129">Family Room — $129/night</option>
+          </select>
+          <div class="err">Please select a room type.</div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field" id="f-name">
+          <label for="guestName">Full Name</label>
+          <input type="text" id="guestName" required placeholder="Jane Carter">
+          <div class="err">Please enter your name.</div>
+        </div>
+        <div class="field" id="f-phone">
+          <label for="guestPhone">Phone Number</label>
+          <input type="tel" id="guestPhone" required placeholder="(308) 555-0132">
+          <div class="err">Please enter a valid phone number.</div>
+        </div>
+      </div>
+
+      <div class="field" id="f-email">
+        <label for="guestEmail">Email Address</label>
+        <input type="email" id="guestEmail" required placeholder="you@example.com">
+        <div class="err">Please enter a valid email.</div>
+      </div>
+
+      <div class="field">
+        <label for="requests">Special Requests (optional)</label>
+        <textarea id="requests" placeholder="Ground floor room, early check-in, pet-friendly room, etc."></textarea>
+      </div>
+
+      <div class="total-line">
+        <span>Estimated total <span id="nightsLabel"></span></span>
+        <strong id="totalPrice">$0</strong>
+      </div>
+
+      <button type="submit" class="btn btn-gold btn-lg btn-block">Confirm Booking</button>
+    </form>
+
+    <div class="ledger reveal-up" id="bookingSuccess" style="display:none;">
+      <div class="success-icon"><i class="fa-solid fa-check"></i></div>
+      <h3 style="font-family:var(--ff-display);font-size:1.5rem;text-align:center;color:var(--navy-900);">Booking Request Received</h3>
+      <p style="text-align:center;color:var(--ink-500);margin-top:10px;">Thanks, <span id="successName"></span> — we'll call <span id="successPhone"></span> shortly to confirm your stay.</p>
+      <div style="text-align:center;"><span class="confirm-code" id="confirmCode"></span></div>
+      <div style="text-align:center;margin-top:26px;"><button class="btn btn-outline-navy" id="bookAnother">Book Another Stay</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AMENITIES ============ -->
+<section class="amenities" id="amenities">
+  <div class="section-inner">
+    <div class="section-head center">
+      <span class="eyebrow reveal-up">Amenities</span>
+      <h2 class="section-title reveal-up">Everything you need,<br>nothing you don't.</h2>
+    </div>
+    <div class="amen-grid">
+      <div class="amen-card reveal-up"><i class="fa-solid fa-wifi"></i><strong>Free Wi-Fi</strong></div>
+      <div class="amen-card reveal-up"><i class="fa-solid fa-square-parking"></i><strong>Free Parking</strong></div>
+      <div class="amen-card reveal-up"><i class="fa-solid fa-snowflake"></i><strong>Air Conditioning</strong></div>
+      <div class="amen-card reveal-up"><i class="fa-solid fa-bed"></i><strong>Comfortable Beds</strong></div>
+      <div class="amen-card reveal-up"><i class="fa-solid fa-bath"></i><strong>Private Bathroom</strong></div>
+      <div class="amen-card reveal-up"><i class="fa-solid fa-tv"></i><strong>TV</strong></div>
+      <div class="amen-card reveal-up"><i class="fa-solid fa-broom"></i><strong>Housekeeping</strong></div>
+      <div class="amen-card reveal-up"><i class="fa-solid fa-headset"></i><strong>24/7 Guest Support</strong></div>
+    </div>
+    <p class="amen-foot reveal-up"><i class="fa-solid fa-circle-info"></i> Amenities listed are common offerings — final list to be confirmed with the property.</p>
+  </div>
+</section>
+
+<!-- ============ LOCATION ============ -->
+<section class="location" id="location">
+  <div class="section-inner">
+    <div class="loc-grid">
+      <div class="loc-copy reveal-up">
+        <span class="eyebrow">Location</span>
+        <h2 class="section-title on-dark">Easy to find,<br><em>easy to reach.</em></h2>
+        <div class="loc-list">
+          <div class="loc-list-item"><i class="fa-solid fa-location-dot"></i><div><strong>628 E South East St</strong><span>Broken Bow, NE 68822, United States</span></div></div>
+          <div class="loc-list-item"><i class="fa-solid fa-map"></i><div><strong>Plus Code</strong><span>C92G+F9 Broken Bow, Nebraska</span></div></div>
+          <div class="loc-list-item"><i class="fa-solid fa-phone"></i><div><strong>+1 308-872-2478</strong><span>Call for directions or assistance</span></div></div>
+        </div>
+        <div class="loc-actions">
+          <a href="https://www.google.com/maps/dir/?api=1&destination=628+E+South+East+St,+Broken+Bow,+NE+68822" target="_blank" rel="noopener" class="btn btn-gold"><i class="fa-solid fa-diamond-turn-right"></i><span>Get Directions</span></a>
+          <a href="tel:+13088722478" class="btn btn-outline-light"><i class="fa-solid fa-phone"></i><span>Call Now</span></a>
+        </div>
+      </div>
+      <div class="loc-map reveal-up">
+        <iframe title="Gateway Motel location map" src="https://www.google.com/maps?q=628+E+South+East+St,+Broken+Bow,+NE+68822&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="gallery" id="gallery">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="eyebrow reveal-up">Gallery</span>
+      <h2 class="section-title reveal-up">A look around<br><em>Gateway Motel.</em></h2>
+    </div>
+    <div class="gal-tabs reveal-up" id="galTabs">
+      <button class="gal-tab active" data-gal="all">All</button>
+      <button class="gal-tab" data-gal="exterior">Exterior</button>
+      <button class="gal-tab" data-gal="rooms">Rooms</button>
+      <button class="gal-tab" data-gal="bathroom">Bathrooms</button>
+      <button class="gal-tab" data-gal="lobby">Lobby</button>
+      <button class="gal-tab" data-gal="parking">Parking</button>
+      <button class="gal-tab" data-gal="nearby">Nearby</button>
+    </div>
+
+    <!-- Placeholder images — owner can replace each src with real photography -->
+    <div class="masonry" id="masonryGrid">
+      <div class="masonry-item reveal-up" data-cat="exterior" data-full="Gateway.jpg"><img src="Gateway.jpg" alt="Motel exterior" loading="lazy"><div class="cap">Exterior</div></div>
+      <div class="masonry-item reveal-up" data-cat="rooms" data-full="1.jpg"><img src="1.jpg" alt="Guest room" loading="lazy"><div class="cap">Rooms</div></div>
+      <div class="masonry-item reveal-up" data-cat="bathroom" data-full="bath.jpg"><img src="bath.jpg" alt="Bathroom" loading="lazy"><div class="cap">Bathroom</div></div>
+      <div class="masonry-item reveal-up" data-cat="rooms" data-full="https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&w=1200&q=80"><img src="https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&w=500&q=80" alt="Double queen room" loading="lazy"><div class="cap">Rooms</div></div>
+      <div class="masonry-item reveal-up" data-cat="lobby" data-full="https://images.unsplash.com/photo-1521783988139-89397d761dce?auto=format&fit=crop&w=1200&q=80"><img src="https://images.unsplash.com/photo-1521783988139-89397d761dce?auto=format&fit=crop&w=500&q=80" alt="Lobby" loading="lazy"><div class="cap">Lobby</div></div>
+      <div class="masonry-item reveal-up" data-cat="parking" data-full="https://images.unsplash.com/photo-1590073844006-33379778ae09?auto=format&fit=crop&w=1200&q=80"><img src="https://images.unsplash.com/photo-1590073844006-33379778ae09?auto=format&fit=crop&w=500&q=80" alt="Parking area" loading="lazy"><div class="cap">Parking</div></div>
+      <div class="masonry-item reveal-up" data-cat="nearby" data-full="https://images.unsplash.com/photo-1496417263034-38ec4f0b665a?auto=format&fit=crop&w=1200&q=80"><img src="https://images.unsplash.com/photo-1496417263034-38ec4f0b665a?auto=format&fit=crop&w=500&q=80" alt="Nearby highway views" loading="lazy"><div class="cap">Nearby</div></div>
+      <div class="masonry-item reveal-up" data-cat="rooms" data-full="https://images.unsplash.com/photo-1445019980597-93fa8acb246c?auto=format&fit=crop&w=1200&q=80"><img src="https://images.unsplash.com/photo-1445019980597-93fa8acb246c?auto=format&fit=crop&w=500&q=80" alt="Family room" loading="lazy"><div class="cap">Rooms</div></div>
+    </div>
+  </div>
+</section>
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+  <img src="" alt="" id="lightboxImg">
+</div>
+
+<!-- ============ REVIEWS ============ -->
+<section class="reviews" id="reviews">
+  <div class="section-inner" style="position:relative;z-index:1;text-align:center;">
+    <div class="section-head center">
+      <span class="eyebrow reveal-up" style="color:var(--gold-400);">Reviews</span>
+      <h2 class="section-title on-dark reveal-up">What guests<br><em>are saying.</em></h2>
+    </div>
+    <span class="sample-flag reveal-up"><i class="fa-solid fa-flag"></i> Sample reviews — placeholder content until real guest reviews are added</span>
+
+    <div class="review-track-wrap reveal-up">
+      <div class="review-track" id="reviewTrack">
+        <div class="review-slide">
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p>"Sample review: Clean room, easy check-in, and the front desk was genuinely helpful when we asked about local spots to eat."</p>
+            <div class="review-user"><strong>Guest Review (Sample)</strong><span>Placeholder Content</span></div>
+          </div>
+        </div>
+        <div class="review-slide">
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p>"Sample review: Quiet, comfortable, and right where we needed to be for our trip through Broken Bow. Would stay again."</p>
+            <div class="review-user"><strong>Guest Review (Sample)</strong><span>Placeholder Content</span></div>
+          </div>
+        </div>
+        <div class="review-slide">
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p>"Sample review: Straightforward, well-kept motel with friendly service. Parking right outside our door made unloading easy."</p>
+            <div class="review-user"><strong>Guest Review (Sample)</strong><span>Placeholder Content</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="review-dots" id="reviewDots"></div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="eyebrow reveal-up">Contact</span>
+      <h2 class="section-title reveal-up">Questions before<br>you <em>book?</em></h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-cards">
+        <div class="contact-card reveal-up"><i class="fa-solid fa-phone"></i><div><h4>Call Us</h4><a href="tel:+13088722478">+1 308-872-2478</a></div></div>
+        <div class="contact-card reveal-up"><i class="fa-solid fa-location-dot"></i><div><h4>Address</h4><span>628 E South East St, Broken Bow, NE 68822</span></div></div>
+        <div class="contact-card reveal-up"><i class="fa-solid fa-door-closed"></i><div><h4>Check-out Time</h4><span>11:00 AM daily</span></div></div>
+        <div class="contact-card reveal-up"><i class="fa-solid fa-headset"></i><div><h4>Front Desk</h4><span>Contact us for current hours</span></div></div>
+      </div>
+
+      <div>
+        <form class="contact-form reveal-up" id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="field" id="c-name"><label for="cName">Full Name</label><input type="text" id="cName" required><div class="err">Please enter your name.</div></div>
+            <div class="field" id="c-phone"><label for="cPhone">Phone</label><input type="tel" id="cPhone" required><div class="err">Please enter a phone number.</div></div>
+          </div>
+          <div class="field" id="c-email"><label for="cEmail">Email</label><input type="email" id="cEmail" required><div class="err">Please enter a valid email.</div></div>
+          <div class="field"><label for="cMessage">Message</label><textarea id="cMessage" required placeholder="How can we help?"></textarea></div>
+          <button type="submit" class="btn btn-navy btn-block btn-lg">Send Message</button>
+        </form>
+        <div class="contact-form" id="contactSuccess">
+          <div class="success-icon" style="margin:0 auto 16px;"><i class="fa-solid fa-check"></i></div>
+          <h3 style="font-family:var(--ff-display);text-align:center;">Message Sent</h3>
+          <p style="text-align:center;color:var(--ink-500);margin-top:8px;">Thanks for reaching out — we'll get back to you shortly.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="section-inner footer-grid">
+    <div class="footer-brand">
+      <a href="#home" class="nav-logo">
+        <span class="nav-logo-mark">GM</span>
+        <span class="nav-logo-text"><strong>GATEWAY MOTEL</strong><span>Broken Bow, Nebraska</span></span>
+      </a>
+      <p>628 E South East St, Broken Bow, NE 68822 — comfortable, dependable, and easy to find along the highway.</p>
+      <div class="foot-social">
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Quick Links</h5>
+      <a href="#rooms">Rooms</a>
+      <a href="#amenities">Amenities</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#location">Location</a>
+      <a href="#book">Book Now</a>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <a href="tel:+13088722478">+1 308-872-2478</a>
+      <p>628 E South East St<br>Broken Bow, NE 68822</p>
+      <p>Check-out: 11:00 AM</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; <span id="year"></span> Gateway Motel. All rights reserved.</p>
+    <p>628 E South East St, Broken Bow, NE 68822, United States</p>
+  </div>
+</footer>
+
+<a href="tel:+13088722478" class="float-btn call-btn" aria-label="Call Gateway Motel"><i class="fa-solid fa-phone"></i></a>
+<button class="float-btn back-top" id="backTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+<script>
+/* ============ NAVBAR SCROLL / MOBILE MENU ============ */
+const navbar=document.getElementById('navbar');
+window.addEventListener('scroll',()=>{
+  navbar.classList.toggle('scrolled',window.scrollY>40);
+  document.getElementById('backTop').classList.toggle('show',window.scrollY>600);
+});
+const hamburger=document.getElementById('hamburger'),mobileMenu=document.getElementById('mobileMenu'),menuBackdrop=document.getElementById('menuBackdrop');
+function closeMenu(){hamburger.classList.remove('open');mobileMenu.classList.remove('open');menuBackdrop.classList.remove('open');hamburger.setAttribute('aria-expanded','false');}
+hamburger.addEventListener('click',()=>{
+  const open=mobileMenu.classList.toggle('open');
+  hamburger.classList.toggle('open',open);menuBackdrop.classList.toggle('open',open);
+  hamburger.setAttribute('aria-expanded',open);
+});
+menuBackdrop.addEventListener('click',closeMenu);
+document.querySelectorAll('[data-nav-mobile]').forEach(a=>a.addEventListener('click',closeMenu));
+
+/* Active nav link on scroll */
+const navLinks=document.querySelectorAll('[data-nav]');
+const sections=[...navLinks].map(l=>document.querySelector(l.getAttribute('href'))).filter(Boolean);
+window.addEventListener('scroll',()=>{
+  let idx=0;
+  sections.forEach((s,i)=>{if(window.scrollY+120>=s.offsetTop)idx=i;});
+  navLinks.forEach(l=>l.classList.remove('active'));
+  navLinks[idx]?.classList.add('active');
+});
+
+/* ============ BACK TO TOP ============ */
+document.getElementById('backTop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+/* ============ REVEAL ON SCROLL ============ */
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+},{threshold:.15});
+document.querySelectorAll('.reveal-up').forEach((el,i)=>{el.style.transitionDelay=(i%6*70)+'ms';io.observe(el);});
+
+/* ============ HERO STARS ============ */
+const starWrap=document.getElementById('heroStars');
+for(let i=0;i<40;i++){
+  const s=document.createElement('span');
+  s.style.left=Math.random()*100+'%';
+  s.style.top=Math.random()*55+'%';
+  s.style.animationDelay=(Math.random()*3)+'s';
+  starWrap.appendChild(s);
+}
+
+/* ============ ROOM VIEW / BOOK BUTTONS -> scroll to booking, prefill room ============ */
+const roomSelect=document.getElementById('roomSelect');
+document.querySelectorAll('[data-book-room],[data-view-room]').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const card=btn.closest('.room-card');
+    const room=card.dataset.room;
+    [...roomSelect.options].forEach(o=>{if(o.text.startsWith(room))roomSelect.value=o.value||o.text;});
+    // match by text since values are blank on some
+    for(const o of roomSelect.options){if(o.text.indexOf(room)===0){o.selected=true;}}
+    document.getElementById('book').scrollIntoView({behavior:'smooth'});
+    updateTotal();
+  });
+});
+
+/* ============ BOOKING FORM ============ */
+const bookingForm=document.getElementById('bookingForm');
+const checkin=document.getElementById('checkin'),checkout=document.getElementById('checkout');
+const today=new Date().toISOString().split('T')[0];
+checkin.min=today;checkout.min=today;
+checkin.addEventListener('change',()=>{checkout.min=checkin.value;updateTotal();});
+checkout.addEventListener('change',updateTotal);
+roomSelect.addEventListener('change',updateTotal);
+
+function nightsBetween(){
+  if(!checkin.value||!checkout.value)return 0;
+  const d1=new Date(checkin.value),d2=new Date(checkout.value);
+  const diff=Math.round((d2-d1)/86400000);
+  return diff>0?diff:0;
+}
+function updateTotal(){
+  const nights=nightsBetween();
+  const opt=roomSelect.options[roomSelect.selectedIndex];
+  const price=opt&&opt.dataset.price?parseInt(opt.dataset.price):0;
+  const total=nights*price;
+  document.getElementById('nightsLabel').textContent=nights?`(${nights} night${nights>1?'s':''})`:'';
+  document.getElementById('totalPrice').textContent='$'+total.toLocaleString();
+}
+
+function setFieldValid(fieldEl,valid){fieldEl.classList.toggle('invalid',!valid);}
+
+bookingForm.addEventListener('submit',(e)=>{
+  e.preventDefault();
+  let valid=true;
+  const nights=nightsBetween();
+
+  setFieldValid(document.getElementById('f-checkin'),!!checkin.value); if(!checkin.value)valid=false;
+  const checkoutValid=!!checkout.value&&nights>0;
+  setFieldValid(document.getElementById('f-checkout'),checkoutValid); if(!checkoutValid)valid=false;
+
+  const guests=document.getElementById('guests');
+  setFieldValid(document.getElementById('f-guests'),!!guests.value); if(!guests.value)valid=false;
+
+  setFieldValid(document.getElementById('f-room'),!!roomSelect.value||roomSelect.selectedIndex>0);
+  if(roomSelect.selectedIndex===0)valid=false;
+
+  const guestName=document.getElementById('guestName');
+  setFieldValid(document.getElementById('f-name'),guestName.value.trim().length>1); if(guestName.value.trim().length<2)valid=false;
+
+  const guestPhone=document.getElementById('guestPhone');
+  const phoneOk=/^[0-9()+\-.\s]{7,}$/.test(guestPhone.value.trim());
+  setFieldValid(document.getElementById('f-phone'),phoneOk); if(!phoneOk)valid=false;
+
+  const guestEmail=document.getElementById('guestEmail');
+  const emailOk=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(guestEmail.value.trim());
+  setFieldValid(document.getElementById('f-email'),emailOk); if(!emailOk)valid=false;
+
+  if(!valid)return;
+
+  // Structured booking record — ready to POST to a real backend/database later
+  const bookingRecord={
+    id:'GM-'+Date.now().toString(36).toUpperCase(),
+    room:roomSelect.options[roomSelect.selectedIndex].text,
+    checkIn:checkin.value,
+    checkOut:checkout.value,
+    nights:nights,
+    guests:guests.value,
+    guestName:guestName.value.trim(),
+    guestPhone:guestPhone.value.trim(),
+    guestEmail:guestEmail.value.trim(),
+    specialRequests:document.getElementById('requests').value.trim(),
+    estimatedTotal:document.getElementById('totalPrice').textContent,
+    submittedAt:new Date().toISOString(),
+    status:'pending_confirmation'
+  };
+  // Example integration point:
+  // fetch('/api/bookings', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(bookingRecord)});
+  console.log('Gateway Motel booking record:',bookingRecord);
+
+  document.getElementById('successName').textContent=bookingRecord.guestName;
+  document.getElementById('successPhone').textContent=bookingRecord.guestPhone;
+  document.getElementById('confirmCode').textContent='Confirmation Ref: '+bookingRecord.id;
+
+  bookingForm.style.display='none';
+  const success=document.getElementById('bookingSuccess');
+  success.style.display='block';
+  success.classList.add('show');
+});
+document.getElementById('bookAnother').addEventListener('click',()=>{
+  bookingForm.reset();
+  document.querySelectorAll('#bookingForm .field').forEach(f=>f.classList.remove('invalid'));
+  updateTotal();
+  document.getElementById('bookingSuccess').style.display='none';
+  bookingForm.style.display='block';
+});
+
+/* ============ GALLERY FILTER + LIGHTBOX ============ */
+document.querySelectorAll('.gal-tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    document.querySelectorAll('.gal-tab').forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+    const cat=tab.dataset.gal;
+    document.querySelectorAll('.masonry-item').forEach(item=>{
+      item.style.display=(cat==='all'||item.dataset.cat===cat)?'':'none';
+    });
+  });
+});
+const lightbox=document.getElementById('lightbox'),lightboxImg=document.getElementById('lightboxImg');
+document.querySelectorAll('.masonry-item').forEach(item=>{
+  item.addEventListener('click',()=>{
+    lightboxImg.src=item.dataset.full;
+    lightboxImg.alt=item.querySelector('img').alt;
+    lightbox.classList.add('open');
+  });
+});
+document.getElementById('lightboxClose').addEventListener('click',()=>lightbox.classList.remove('open'));
+lightbox.addEventListener('click',(e)=>{if(e.target===lightbox)lightbox.classList.remove('open');});
+
+/* ============ REVIEW SLIDER ============ */
+const track=document.getElementById('reviewTrack'),slides=track.children,dotsWrap=document.getElementById('reviewDots');
+let current=0;
+[...slides].forEach((_,i)=>{
+  const dot=document.createElement('button');
+  if(i===0)dot.classList.add('active');
+  dot.addEventListener('click',()=>goToSlide(i));
+  dotsWrap.appendChild(dot);
+});
+function goToSlide(i){
+  current=i;
+  track.style.transform=`translateX(-${i*100}%)`;
+  [...dotsWrap.children].forEach((d,idx)=>d.classList.toggle('active',idx===i));
+}
+setInterval(()=>{goToSlide((current+1)%slides.length);},5500);
+
+/* ============ CONTACT FORM ============ */
+const contactForm=document.getElementById('contactForm');
+contactForm.addEventListener('submit',(e)=>{
+  e.preventDefault();
+  let valid=true;
+  const cName=document.getElementById('cName'),cPhone=document.getElementById('cPhone'),cEmail=document.getElementById('cEmail'),cMessage=document.getElementById('cMessage');
+  setFieldValid(document.getElementById('c-name'),cName.value.trim().length>1); if(cName.value.trim().length<2)valid=false;
+  const phoneOk=/^[0-9()+\-.\s]{7,}$/.test(cPhone.value.trim());
+  setFieldValid(document.getElementById('c-phone'),phoneOk); if(!phoneOk)valid=false;
+  const emailOk=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cEmail.value.trim());
+  setFieldValid(document.getElementById('c-email'),emailOk); if(!emailOk)valid=false;
+  if(!cMessage.value.trim())valid=false;
+  if(!valid)return;
+
+  const contactRecord={name:cName.value.trim(),phone:cPhone.value.trim(),email:cEmail.value.trim(),message:cMessage.value.trim(),submittedAt:new Date().toISOString()};
+  console.log('Gateway Motel contact message:',contactRecord);
+
+  contactForm.style.display='none';
+  document.getElementById('contactSuccess').classList.add('show');
+});
+
+/* ============ FOOTER YEAR ============ */
+document.getElementById('year').textContent=new Date().getFullYear();
+
+/* init */
+updateTotal();
+</script>
+</body>
+</html>
